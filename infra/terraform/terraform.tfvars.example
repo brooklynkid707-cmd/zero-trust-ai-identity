@@ -1,0 +1,40 @@
+# Copy to terraform.tfvars and fill in. Never commit the real file.
+
+tenant_id           = "00000000-0000-0000-0000-000000000000"
+subscription_id     = "00000000-0000-0000-0000-000000000000"
+resource_group_name = "rg-identity-control-plane"
+location            = "southcentralus"
+name_prefix         = "icp"
+
+log_analytics_workspace_id = "/subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.OperationalInsights/workspaces/<law>"
+onboard_sentinel           = false
+
+break_glass_object_ids = ["<object-id-1>", "<object-id-2>"]
+break_glass_upns       = ["bg-admin-01@contoso.com", "bg-admin-02@contoso.com"]
+
+identity_reader_group_id = "<group-object-id>"
+identity_admin_group_id  = "<role-assignable-group-object-id>"
+spa_redirect_uris        = ["https://icp.contoso.com/", "http://localhost:5173/"]
+trusted_egress_cidrs     = ["20.0.0.10/32"]
+
+# Roll out every policy in report-only, then promote one at a time.
+ca_state = "enabledForReportingButNotEnforced"
+ca_state_overrides = {
+  CA001 = "enabled"
+  CA002 = "enabled"
+}
+
+iac_pipeline_principal_names = ["sp-identity-iac-pipeline"]
+
+pim_eligible_assignments = [
+  {
+    principal_object_id = "<identity-engineering-group>"
+    role_template_id    = "e8611ab8-c189-46e8-94e1-60213ab1f814" # Privileged Role Administrator
+    justification       = "Identity engineering on-call"
+  },
+  {
+    principal_object_id = "<secops-leads-group>"
+    role_template_id    = "194ae4cb-b126-40b2-bd5b-6091b380977d" # Security Administrator
+    justification       = "Incident response"
+  },
+]
