@@ -1,0 +1,1046 @@
+{
+  "tenant": {
+    "id": "00000000-0000-0000-0000-0000000f4b21",
+    "display_name": "Fabrikam (synthetic demo tenant)",
+    "collected_at": "2026-12-10T15:00:00Z",
+    "source": "fixture"
+  },
+  "break_glass_upns": [
+    "bg-admin-01@fabrikam.example",
+    "bg-admin-02@fabrikam.example"
+  ],
+  "users": [
+    {
+      "id": "6c6e1033-7da4-59e0-b881-a57128907e2c",
+      "upn": "bg-admin-01@fabrikam.example",
+      "display_name": "Break Glass 01",
+      "mfa_registered": true,
+      "methods": [
+        "fido2"
+      ]
+    },
+    {
+      "id": "0d610c5e-e359-5172-8029-b34f11fdaeec",
+      "upn": "bg-admin-02@fabrikam.example",
+      "display_name": "Break Glass 02",
+      "mfa_registered": true,
+      "methods": [
+        "fido2"
+      ]
+    },
+    {
+      "id": "008ddda8-ecc0-5e65-86e4-266f6929c67d",
+      "upn": "avery.nguyen@fabrikam.example",
+      "display_name": "Avery Nguyen",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "2c138981-3023-5e41-91d4-23d518c85c7d",
+      "upn": "blake.garcia@fabrikam.example",
+      "display_name": "Blake Garcia",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "6e1d9e42-2eb2-5f35-8730-d53056315e28",
+      "upn": "casey.okafor@fabrikam.example",
+      "display_name": "Casey Okafor",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "25679dbc-6c0f-5ca5-8114-8d8a2ffcf0e6",
+      "upn": "dana.silva@fabrikam.example",
+      "display_name": "Dana Silva",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "10bdeb13-1bbd-5be3-b81e-680af969e231",
+      "upn": "elliot.kowalski@fabrikam.example",
+      "display_name": "Elliot Kowalski",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "35fc4110-7892-5c14-b018-642454cfb7dd",
+      "upn": "finley.haddad@fabrikam.example",
+      "display_name": "Finley Haddad",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "windowsHelloForBusiness"
+      ]
+    },
+    {
+      "id": "c1d14eee-7771-5e7a-a06b-fe8ad9f991e6",
+      "upn": "gray.larsen@fabrikam.example",
+      "display_name": "Gray Larsen",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "bf381e51-e991-5f7e-8c42-9d8df49e9766",
+      "upn": "harper.moreau@fabrikam.example",
+      "display_name": "Harper Moreau",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "dc701dfb-00ba-52a1-9a85-f8cb82beaa96",
+      "upn": "indy.tanaka@fabrikam.example",
+      "display_name": "Indy Tanaka",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "c8a3ea7a-2b35-5074-a763-33b93284b601",
+      "upn": "jules.ibrahim@fabrikam.example",
+      "display_name": "Jules Ibrahim",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "6ce73924-7a0d-5642-a33d-4c3e366e8856",
+      "upn": "kai.fischer@fabrikam.example",
+      "display_name": "Kai Fischer",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "22bc4601-4c83-544c-b082-d06742f0741b",
+      "upn": "logan.rossi@fabrikam.example",
+      "display_name": "Logan Rossi",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "f7579c7e-0394-5949-bd4b-8e2c2f212b4f",
+      "upn": "morgan.murphy@fabrikam.example",
+      "display_name": "Morgan Murphy",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "baf34d38-3cea-5d16-a9dc-cff4f229ca40",
+      "upn": "noel.ortega@fabrikam.example",
+      "display_name": "Noel Ortega",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "e88a1ea5-bce2-5fca-bbde-41a8ab30e0dd",
+      "upn": "oakley.chen@fabrikam.example",
+      "display_name": "Oakley Chen",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "c0afeb0e-a9a5-5895-a53b-4a80bd90c637",
+      "upn": "parker.patel@fabrikam.example",
+      "display_name": "Parker Patel",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "49f14159-4a1c-57a8-b6e8-158ffda03b30",
+      "upn": "quinn.novak@fabrikam.example",
+      "display_name": "Quinn Novak",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "windowsHelloForBusiness"
+      ]
+    },
+    {
+      "id": "376d69ca-fb6e-53f0-a46e-149e87718f9c",
+      "upn": "reese.dubois@fabrikam.example",
+      "display_name": "Reese Dubois",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "7718ec64-0072-52de-9ed0-710d5180bebf",
+      "upn": "sage.kim@fabrikam.example",
+      "display_name": "Sage Kim",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "dc56dd78-2089-5e39-82a5-42bb6fe781e7",
+      "upn": "taylor.adeyemi@fabrikam.example",
+      "display_name": "Taylor Adeyemi",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "15b9181a-0a79-584b-9ce1-623d1cd6316e",
+      "upn": "umar.nguyen@fabrikam.example",
+      "display_name": "Umar Nguyen",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "04e75661-a43a-5720-afe2-d5e60362ef1e",
+      "upn": "val.garcia@fabrikam.example",
+      "display_name": "Val Garcia",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "a64fce60-c75e-5cfe-a56f-550fed16d70c",
+      "upn": "wren.okafor@fabrikam.example",
+      "display_name": "Wren Okafor",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "5a087807-2679-5333-aeca-610200e814d0",
+      "upn": "xavi.silva@fabrikam.example",
+      "display_name": "Xavi Silva",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "b3b713cf-f432-5ae0-ac64-76bfdeb6fa0f",
+      "upn": "yael.kowalski@fabrikam.example",
+      "display_name": "Yael Kowalski",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "93ae21db-0bf4-5456-b9dd-628f29ffbeae",
+      "upn": "zion.haddad@fabrikam.example",
+      "display_name": "Zion Haddad",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "ed31312b-8433-58c3-8a3f-d8daf0156eb6",
+      "upn": "alex.larsen@fabrikam.example",
+      "display_name": "Alex Larsen",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "1ceabcaa-c9ec-5a1c-ae35-d1dd1fbf2680",
+      "upn": "brook.moreau@fabrikam.example",
+      "display_name": "Brook Moreau",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "3a6eca75-8d8c-5fd6-ba0f-bbe54f3c17bd",
+      "upn": "cam.tanaka@fabrikam.example",
+      "display_name": "Cam Tanaka",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "7723805d-d07f-5d10-8c2c-6337a0568035",
+      "upn": "drew.ibrahim@fabrikam.example",
+      "display_name": "Drew Ibrahim",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "eba6cdad-54f3-55ff-a59f-1ebfc630676d",
+      "upn": "emery.fischer@fabrikam.example",
+      "display_name": "Emery Fischer",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "613a4d62-c8f7-5751-8e56-036a3a56f328",
+      "upn": "frankie.rossi@fabrikam.example",
+      "display_name": "Frankie Rossi",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "9fd36256-136f-5411-b208-c666e25fc256",
+      "upn": "gale.murphy@fabrikam.example",
+      "display_name": "Gale Murphy",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "7e7e3d62-cf4d-5623-949e-19f9f73aed2f",
+      "upn": "hayden.ortega@fabrikam.example",
+      "display_name": "Hayden Ortega",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "2716b442-8dff-53bc-ae48-1d4d0b71120c",
+      "upn": "ira.chen@fabrikam.example",
+      "display_name": "Ira Chen",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "windowsHelloForBusiness"
+      ]
+    },
+    {
+      "id": "010bade8-9a4e-5849-8b7b-4a0ee530b19d",
+      "upn": "jordan.patel@fabrikam.example",
+      "display_name": "Jordan Patel",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "ff6bd7ee-1297-50aa-82c6-d81d59958471",
+      "upn": "kendall.novak@fabrikam.example",
+      "display_name": "Kendall Novak",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "98c85b0d-b868-5d3c-befc-3766da28b5c6",
+      "upn": "lane.dubois@fabrikam.example",
+      "display_name": "Lane Dubois",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPasswordless",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "40182b38-da53-5b89-b133-04ba5548ba0e",
+      "upn": "marley.kim@fabrikam.example",
+      "display_name": "Marley Kim",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "windowsHelloForBusiness"
+      ]
+    },
+    {
+      "id": "6c337f1e-58cb-5659-a8b2-8d550f204c96",
+      "upn": "nico.adeyemi@fabrikam.example",
+      "display_name": "Nico Adeyemi",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "softwareOneTimePasscode"
+      ]
+    },
+    {
+      "id": "8bd5801d-31af-5504-ad8d-47d233595f3f",
+      "upn": "ollie.nguyen@fabrikam.example",
+      "display_name": "Ollie Nguyen",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "31626bc7-2392-5072-8872-f15c9288968e",
+      "upn": "peyton.garcia@fabrikam.example",
+      "display_name": "Peyton Garcia",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "839dcac0-b6b4-5f35-9bd1-9fcbd7696f4a",
+      "upn": "remy.okafor@fabrikam.example",
+      "display_name": "Remy Okafor",
+      "mfa_registered": false,
+      "methods": []
+    },
+    {
+      "id": "0903b4c0-fa90-57e4-a44f-f99564e3ea47",
+      "upn": "shay.silva@fabrikam.example",
+      "display_name": "Shay Silva",
+      "mfa_registered": false,
+      "methods": []
+    },
+    {
+      "id": "ae21f73b-926d-5b01-977e-128d559f06bd",
+      "upn": "tatum.kowalski@fabrikam.example",
+      "display_name": "Tatum Kowalski",
+      "mfa_registered": true,
+      "methods": [
+        "fido2",
+        "microsoftAuthenticatorPush"
+      ],
+      "risk_level": "high",
+      "risk_state": "atRisk"
+    },
+    {
+      "id": "b88ebae9-c99a-5d39-98a6-4422c6ce8c58",
+      "upn": "rowan.haddad@fabrikam.example",
+      "display_name": "Rowan Haddad",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush",
+        "windowsHelloForBusiness"
+      ],
+      "account_enabled": false
+    },
+    {
+      "id": "f3fd574c-b57a-538d-b94e-0aa5cbe81fcb",
+      "upn": "partner1_contoso.example#EXT#@fabrikam.example",
+      "display_name": "Partner 1 (Guest)",
+      "user_type": "Guest",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "b970306d-6554-50ae-8295-4477f3b18770",
+      "upn": "partner2_contoso.example#EXT#@fabrikam.example",
+      "display_name": "Partner 2 (Guest)",
+      "user_type": "Guest",
+      "mfa_registered": true,
+      "methods": [
+        "microsoftAuthenticatorPush"
+      ]
+    },
+    {
+      "id": "721292b4-d3b5-5942-a047-8c63289f3b30",
+      "upn": "partner3_contoso.example#EXT#@fabrikam.example",
+      "display_name": "Partner 3 (Guest)",
+      "user_type": "Guest",
+      "mfa_registered": false,
+      "methods": []
+    }
+  ],
+  "conditional_access_policies": [
+    {
+      "id": "3d0d1971-00ba-56ae-8ae4-a6f30c256ba5",
+      "displayName": "CA001 - Require MFA for all users",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "All"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [],
+        "authenticationStrength": {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "displayName": "Multifactor authentication"
+        }
+      },
+      "sessionControls": null
+    },
+    {
+      "id": "3de094a9-d82e-5a63-856f-3cb97072b56d",
+      "displayName": "CA002 - Block legacy authentication",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "All"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "exchangeActiveSync",
+          "other"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [
+          "block"
+        ]
+      },
+      "sessionControls": null
+    },
+    {
+      "id": "87fed991-555d-5c34-9d6a-5594eb22b0de",
+      "displayName": "CA003 - Admins require phishing-resistant MFA",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeRoles": [
+            "62e90394-69f5-4237-9190-012177145e10",
+            "e8611ab8-c189-46e8-94e1-60213ab1f814",
+            "194ae4cb-b126-40b2-bd5b-6091b380977d",
+            "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9",
+            "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3",
+            "fe930be7-5e62-47db-91af-98c3a49a38b1",
+            "29232cdf-9323-42fd-ade2-1d097af3e4de"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [],
+        "authenticationStrength": {
+          "id": "00000000-0000-0000-0000-000000000004",
+          "displayName": "Phishing-resistant MFA"
+        }
+      },
+      "sessionControls": {
+        "signInFrequency": {
+          "value": 4,
+          "type": "hours",
+          "isEnabled": true
+        }
+      }
+    },
+    {
+      "id": "6a3717fe-61a7-58b9-bb1c-36f0d8c93042",
+      "displayName": "CA004 - Block high sign-in risk",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "All"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "signInRiskLevels": [
+          "high"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [
+          "block"
+        ]
+      },
+      "sessionControls": null
+    },
+    {
+      "id": "72430cd2-f2b8-5130-a8a0-83289d6e21c9",
+      "displayName": "CA005 - Require MFA for medium sign-in risk",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "All"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "signInRiskLevels": [
+          "medium"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [],
+        "authenticationStrength": {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "displayName": "Multifactor authentication"
+        }
+      },
+      "sessionControls": {
+        "signInFrequency": {
+          "frequencyInterval": "everyTime",
+          "isEnabled": true
+        }
+      }
+    },
+    {
+      "id": "4edec7fe-e7e6-580d-aa4a-0069436d7672",
+      "displayName": "CA006 - High user risk requires secure password change",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "All"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ],
+        "userRiskLevels": [
+          "high"
+        ]
+      },
+      "grantControls": {
+        "operator": "AND",
+        "builtInControls": [
+          "mfa",
+          "passwordChange"
+        ]
+      },
+      "sessionControls": null
+    },
+    {
+      "id": "f6f4d82f-aaf7-55ec-aef5-d274b471f770",
+      "displayName": "CA007 - Admin portals require compliant device",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "users": {
+          "includeRoles": [
+            "62e90394-69f5-4237-9190-012177145e10",
+            "e8611ab8-c189-46e8-94e1-60213ab1f814",
+            "194ae4cb-b126-40b2-bd5b-6091b380977d",
+            "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9",
+            "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3",
+            "fe930be7-5e62-47db-91af-98c3a49a38b1",
+            "29232cdf-9323-42fd-ade2-1d097af3e4de"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "MicrosoftAdminPortals"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [
+          "compliantDevice"
+        ]
+      },
+      "sessionControls": null
+    },
+    {
+      "id": "971b87d6-e81e-55ac-b4e2-03f4f38d2885",
+      "displayName": "CA008 - Step-up for privileged actions (auth context c1)",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "All"
+          ],
+          "excludeUsers": [
+            "6c6e1033-7da4-59e0-b881-a57128907e2c",
+            "0d610c5e-e359-5172-8029-b34f11fdaeec"
+          ]
+        },
+        "applications": {
+          "includeAuthenticationContextClassReferences": [
+            "c1"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [],
+        "authenticationStrength": {
+          "id": "00000000-0000-0000-0000-000000000004",
+          "displayName": "Phishing-resistant MFA"
+        }
+      },
+      "sessionControls": {
+        "signInFrequency": {
+          "frequencyInterval": "everyTime",
+          "isEnabled": true
+        }
+      }
+    },
+    {
+      "id": "347e16cf-f3e2-5db6-8fe5-233a4356fb4e",
+      "displayName": "CA009 - Agents - allowed locations only (workload identities)",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "None"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientApplications": {
+          "includeServicePrincipals": [
+            "72363334-a988-5f23-8734-ffe8a4ea67c7",
+            "9a18921d-97f6-51f1-b987-e49c41e2b52f",
+            "40a34d0a-7730-5a99-8bde-837e505dbfac",
+            "ed945f37-4152-5eae-8961-09dbc55c8d9b",
+            "8c937369-fbd2-527d-9e7d-b13943af6b93"
+          ]
+        },
+        "locations": {
+          "includeLocations": [
+            "All"
+          ],
+          "excludeLocations": [
+            "ab580f83-84f7-5a42-b722-5d7512f1fbd5"
+          ]
+        },
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [
+          "block"
+        ]
+      },
+      "sessionControls": null
+    },
+    {
+      "id": "f5b3a443-6c6f-5b25-ab41-18787f4eeed2",
+      "displayName": "CA010 - Block risky agent identities",
+      "state": "enabled",
+      "conditions": {
+        "users": {
+          "includeUsers": [
+            "None"
+          ]
+        },
+        "applications": {
+          "includeApplications": [
+            "All"
+          ]
+        },
+        "clientApplications": {
+          "includeServicePrincipals": [
+            "72363334-a988-5f23-8734-ffe8a4ea67c7",
+            "9a18921d-97f6-51f1-b987-e49c41e2b52f",
+            "40a34d0a-7730-5a99-8bde-837e505dbfac",
+            "ed945f37-4152-5eae-8961-09dbc55c8d9b",
+            "8c937369-fbd2-527d-9e7d-b13943af6b93"
+          ]
+        },
+        "servicePrincipalRiskLevels": [
+          "high",
+          "medium"
+        ],
+        "clientAppTypes": [
+          "all"
+        ]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": [
+          "block"
+        ]
+      },
+      "sessionControls": null
+    }
+  ],
+  "role_assignments": [
+    {
+      "principal_id": "6c6e1033-7da4-59e0-b881-a57128907e2c",
+      "role_template_id": "62e90394-69f5-4237-9190-012177145e10",
+      "role_name": "Global Administrator"
+    },
+    {
+      "principal_id": "0d610c5e-e359-5172-8029-b34f11fdaeec",
+      "role_template_id": "62e90394-69f5-4237-9190-012177145e10",
+      "role_name": "Global Administrator"
+    },
+    {
+      "principal_id": "35fc4110-7892-5c14-b018-642454cfb7dd",
+      "role_template_id": "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3",
+      "role_name": "Application Administrator"
+    },
+    {
+      "principal_id": "6e1d9e42-2eb2-5f35-8730-d53056315e28",
+      "role_template_id": "194ae4cb-b126-40b2-bd5b-6091b380977d",
+      "role_name": "Security Administrator",
+      "assignment_type": "Activated",
+      "end_date_time": "2026-12-10T22:00:00Z"
+    }
+  ],
+  "role_eligibilities": [
+    {
+      "principal_id": "008ddda8-ecc0-5e65-86e4-266f6929c67d",
+      "role_template_id": "62e90394-69f5-4237-9190-012177145e10",
+      "role_name": "Global Administrator"
+    },
+    {
+      "principal_id": "2c138981-3023-5e41-91d4-23d518c85c7d",
+      "role_template_id": "62e90394-69f5-4237-9190-012177145e10",
+      "role_name": "Global Administrator"
+    },
+    {
+      "principal_id": "10bdeb13-1bbd-5be3-b81e-680af969e231",
+      "role_template_id": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+      "role_name": "Privileged Role Administrator"
+    },
+    {
+      "principal_id": "10bdeb13-1bbd-5be3-b81e-680af969e231",
+      "role_template_id": "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9",
+      "role_name": "Conditional Access Administrator"
+    },
+    {
+      "principal_id": "6e1d9e42-2eb2-5f35-8730-d53056315e28",
+      "role_template_id": "194ae4cb-b126-40b2-bd5b-6091b380977d",
+      "role_name": "Security Administrator"
+    },
+    {
+      "principal_id": "25679dbc-6c0f-5ca5-8114-8d8a2ffcf0e6",
+      "role_template_id": "5d6b6bb7-de71-4623-b4af-96380a352509",
+      "role_name": "Security Reader"
+    },
+    {
+      "principal_id": "c1d14eee-7771-5e7a-a06b-fe8ad9f991e6",
+      "role_template_id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+      "role_name": "User Administrator"
+    },
+    {
+      "principal_id": "bf381e51-e991-5f7e-8c42-9d8df49e9766",
+      "role_template_id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+      "role_name": "User Administrator"
+    },
+    {
+      "principal_id": "dc701dfb-00ba-52a1-9a85-f8cb82beaa96",
+      "role_template_id": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+      "role_name": "Exchange Administrator"
+    },
+    {
+      "principal_id": "35fc4110-7892-5c14-b018-642454cfb7dd",
+      "role_template_id": "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3",
+      "role_name": "Application Administrator"
+    }
+  ],
+  "service_principals": [
+    {
+      "id": "72363334-a988-5f23-8734-ffe8a4ea67c7",
+      "app_id": "a55e056d-5e31-5e9a-98a2-f4ed031ee110",
+      "display_name": "app-agent-helpdesk-copilot",
+      "service_principal_type": "Application",
+      "graph_permissions": [
+        "User.Read.All"
+      ]
+    },
+    {
+      "id": "9a18921d-97f6-51f1-b987-e49c41e2b52f",
+      "app_id": "a095dea9-be9f-5722-9906-c9929ab6c267",
+      "display_name": "app-agent-finance-rag-agent",
+      "service_principal_type": "Application",
+      "graph_permissions": []
+    },
+    {
+      "id": "40a34d0a-7730-5a99-8bde-837e505dbfac",
+      "app_id": "3de66099-ef3e-5a2a-ad03-0564bfb28880",
+      "display_name": "app-agent-secops-triage-agent",
+      "service_principal_type": "Application",
+      "graph_permissions": []
+    },
+    {
+      "id": "ed945f37-4152-5eae-8961-09dbc55c8d9b",
+      "app_id": "49668535-bd83-54a6-b4ee-ed7e1959fb0b",
+      "display_name": "app-agent-hr-onboarding-agent",
+      "service_principal_type": "Application",
+      "graph_permissions": [
+        "User.Read.All"
+      ]
+    },
+    {
+      "id": "8c937369-fbd2-527d-9e7d-b13943af6b93",
+      "app_id": "ce5ba726-c36e-519e-9b23-8d88beb277ed",
+      "display_name": "app-agent-legal-research-agent",
+      "service_principal_type": "Application",
+      "graph_permissions": []
+    },
+    {
+      "id": "411b4898-521b-5325-bff4-e5f820272080",
+      "app_id": "bf7542bf-0035-5366-b302-4a9a4bcc3bfb",
+      "display_name": "app-agent-marketing-content-bot",
+      "service_principal_type": "Application",
+      "graph_permissions": [
+        "Files.ReadWrite.All",
+        "Mail.Send"
+      ]
+    },
+    {
+      "id": "1e25a470-8c52-584a-b3a3-7fb6f3077fb1",
+      "app_id": "bab1e78f-789c-50b0-92e2-e35657b1605f",
+      "display_name": "mi-identity-control-plane",
+      "service_principal_type": "ManagedIdentity",
+      "graph_permissions": [
+        "Application.Read.All",
+        "AuditLog.Read.All",
+        "IdentityRiskyUser.Read.All",
+        "Policy.Read.All",
+        "RoleManagement.Read.Directory",
+        "User.Read.All"
+      ]
+    },
+    {
+      "id": "9269eb84-2bb4-59dd-aedc-cf1489d78333",
+      "app_id": "208a672d-9f25-55a8-8801-fda0b4d13ab9",
+      "display_name": "mi-backup-automation",
+      "service_principal_type": "ManagedIdentity",
+      "graph_permissions": []
+    }
+  ]
+}

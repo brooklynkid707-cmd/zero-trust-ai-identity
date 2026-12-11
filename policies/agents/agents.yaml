@@ -1,0 +1,159 @@
+# Agent registry: every AI agent in the tenant, the Entra workload identity it
+# runs as, its accountable owner, and the exact tools it may call.
+#
+# Deny by default. Anything not listed here is refused by the broker.
+#
+# Each agent runs as its own single-tenant app registration ("app-agent-<id>")
+# with NO client secret: it authenticates with a federated identity credential
+# that trusts the user-assigned managed identity of the compute hosting it.
+# App registrations (unlike bare managed identities) are covered by Conditional
+# Access for workload identities and ID Protection workload risk.
+#
+# Terraform reads this file (infra/terraform/modules/agent-identities) to create
+# the identities; scripts/sync_agent_identities.py writes the resulting IDs back.
+#
+# Rules enforced at load time (backend/icp/agents/policy.py):
+#   - each agent has its own workload identity and a named owner
+#   - high-risk agents may not have write tools without human approval
+#   - review_by is the owner attestation date; after it passes, all calls are denied
+
+version: 1
+
+circuit_breaker:
+  max_denials: 5          # denied calls ...
+  window_seconds: 600     # ... within this window auto-suspend the agent
+
+agents:
+  - id: helpdesk-copilot
+    display_name: Helpdesk Copilot
+    description: Answers service desk questions, looks up users and opens tickets. Password resets need a human approver.
+    owner: it-service-desk@fabrikam.example
+    workload_identity:
+      client_id: a55e056d-5e31-5e9a-98a2-f4ed031ee110
+      object_id: aaf1e7a9-9915-561c-9e80-f53a448ecac2
+    risk_tier: medium
+    review_by: 2027-03-31
+    egress_allowlist:
+      - graph.microsoft.com
+      - servicedesk.fabrikam.example
+      - fabrikam-aoai.openai.azure.com
+    tools:
+      directory.user.read:
+        description: Read a user's profile and account status
+        max_calls_per_hour: 240
+        args:
+          upn: { pattern: '^[A-Za-z0-9._%+-]+@fabrikam\.example$', max_len: 120 }
+      ticket.create:
+        description: Open a service desk ticket
+        max_calls_per_hour: 60
+        args:
+          summary: { max_len: 200 }
+          priority: { allow: [low, medium, high] }
+          requester_upn: { pattern: '^[A-Za-z0-9._%+-]+@fabrikam\.example$', max_len: 120 }
+      user.password_reset:
+        description: Issue a Temporary Access Pass for a locked-out user
+        requires_approval: true
+        max_calls_per_hour: 5
+        args:
+          upn: { pattern: '^[A-Za-z0-9._%+-]+@fabrikam\.example$', max_len: 120 }
+
+  - id: finance-rag-agent
+    display_name: Finance Policy Assistant
+    description: Retrieval-augmented assistant over the finance policy and AP procedure libraries. Read-only.
+    owner: finance-systems@fabrikam.example
+    workload_identity:
+      client_id: a095dea9-be9f-5722-9906-c9929ab6c267
+      object_id: 9009700b-8c0e-5e54-9002-93ba4300eae3
+    risk_tier: low
+    review_by: 2027-02-28
+    egress_allowlist:
+      - fabrikam.sharepoint.com
+      - fabrikam-aoai.openai.azure.com
+    tools:
+      sharepoint.search:
+        description: Search an approved document library
+        max_calls_per_hour: 600
+        args:
+          query: { max_len: 300 }
+          site: { allow: [finance-policies, ap-procedures] }
+      llm.chat:
+        description: Call the Azure OpenAI deployment
+        max_calls_per_hour: 600
+        args:
+          deployment: { allow: [gpt-4o-finance] }
+
+  - id: secops-triage-agent
+    display_name: SecOps Triage Agent
+    description: Enriches Sentinel incidents and proposes containment. Device isolation always needs an analyst's approval.
+    owner: secops@fabrikam.example
+    workload_identity:
+      client_id: 3de66099-ef3e-5a2a-ad03-0564bfb28880
+      object_id: c167078e-bbc1-5fee-ad24-94e3ded51012
+    risk_tier: high
+    review_by: 2027-01-31
+    egress_allowlist:
+      - api.securitycenter.microsoft.com
+      - management.azure.com
+      - fabrikam-aoai.openai.azure.com
+    tools:
+      sentinel.incident.read:
+        description: Read a Sentinel incident and its alerts
+        max_calls_per_hour: 300
+        args:
+          incident_number: { pattern: '^[0-9]{1,7}$', max_len: 7 }
+      defender.device.read:
+        description: Read a device's timeline summary
+        max_calls_per_hour: 300
+        args:
+          device_id: { pattern: '^[0-9a-f]{40}$', max_len: 40 }
+      defender.device.isolate:
+        description: Isolate a device in Defender for Endpoint
+        requires_approval: true
+        max_calls_per_hour: 3
+        args:
+          device_id: { pattern: '^[0-9a-f]{40}$', max_len: 40 }
+          comment: { max_len: 500 }
+
+  - id: hr-onboarding-agent
+    display_name: HR Onboarding Agent
+    description: Adds new starters to their department's access groups after HR approval.
+    owner: people-ops@fabrikam.example
+    workload_identity:
+      client_id: 49668535-bd83-54a6-b4ee-ed7e1959fb0b
+      object_id: 835911eb-225a-524c-800f-8ebdf78d730b
+    risk_tier: high
+    review_by: 2027-03-31
+    egress_allowlist:
+      - graph.microsoft.com
+    tools:
+      directory.user.read:
+        description: Read a user's profile
+        max_calls_per_hour: 120
+        args:
+          upn: { pattern: '^[A-Za-z0-9._%+-]+@fabrikam\.example$', max_len: 120 }
+      directory.group.add_member:
+        description: Add a user to a pre-approved department group
+        requires_approval: true
+        max_calls_per_hour: 20
+        args:
+          upn: { pattern: '^[A-Za-z0-9._%+-]+@fabrikam\.example$', max_len: 120 }
+          group: { allow: [grp-dept-finance, grp-dept-consulting, grp-dept-operations, grp-dept-marketing] }
+
+  - id: legal-research-agent
+    display_name: Legal Research Assistant
+    description: Searches the contracts library. Owner attestation is overdue, so the broker denies its calls until re-attested.
+    owner: legal-ops@fabrikam.example
+    workload_identity:
+      client_id: ce5ba726-c36e-519e-9b23-8d88beb277ed
+      object_id: d612c191-9752-59ad-bc28-c774a864b8a0
+    risk_tier: low
+    review_by: 2026-11-30
+    egress_allowlist:
+      - fabrikam.sharepoint.com
+    tools:
+      sharepoint.search:
+        description: Search the contracts library
+        max_calls_per_hour: 300
+        args:
+          query: { max_len: 300 }
+          site: { allow: [contracts] }
