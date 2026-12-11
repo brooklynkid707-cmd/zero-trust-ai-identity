@@ -1,0 +1,10 @@
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+frontend/dist
+.state
+.git
+infra/terraform/.terraform
+*.tfstate*
+.env
