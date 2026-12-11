@@ -1,5 +1,7 @@
 # Zero Trust IAM & AI Agent Identity Architecture
 
+[![ci](https://github.com/brooklynkid707-cmd/zero-trust-ai-identity/actions/workflows/ci.yml/badge.svg)](https://github.com/brooklynkid707-cmd/zero-trust-ai-identity/actions/workflows/ci.yml)
+
 **Identity Control Plane for Microsoft Entra ID.** It applies one Zero Trust model to people and AI agents:
 SSO, MFA and Conditional Access for the workforce, just-in-time admin through PIM, secretless identities
 and a deny-by-default authorization broker for AI agents, and identity threat detection in Microsoft Sentinel.
