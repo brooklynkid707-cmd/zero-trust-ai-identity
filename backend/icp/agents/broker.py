@@ -30,7 +30,7 @@ from collections import defaultdict, deque
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -42,7 +42,7 @@ APPROVAL_TTL_SECONDS = 15 * 60
 HOUR = 3600
 
 
-class Outcome(str, Enum):
+class Outcome(StrEnum):
     ALLOW = "Allow"
     DENY = "Deny"
     PENDING_APPROVAL = "PendingApproval"

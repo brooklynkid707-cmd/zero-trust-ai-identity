@@ -63,9 +63,8 @@ def balanced(query: str) -> bool:
             in_string = ch
         elif ch in "([{":
             stack.append(ch)
-        elif ch in pairs:
-            if not stack or stack.pop() != pairs[ch]:
-                return False
+        elif ch in pairs and (not stack or stack.pop() != pairs[ch]):
+            return False
     return not stack and in_string is None
 
 
@@ -77,7 +76,7 @@ def test_there_are_detections() -> None:
 @pytest.mark.parametrize("path", ANALYTICS, ids=lambda p: p.stem)
 def test_analytics_rule_schema(path: Path) -> None:
     rule = load(path)
-    assert REQUIRED <= rule.keys(), REQUIRED - rule.keys()
+    assert rule.keys() >= REQUIRED, REQUIRED - rule.keys()
     assert path.name.startswith(rule["id"] + "-")
     assert rule["severity"] in SEVERITIES
     assert rule["trigger_operator"] in {"gt", "lt", "eq", "ne"}
