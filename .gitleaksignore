@@ -1,0 +1,4 @@
+# Reviewed false positives (generic-api-key): Entra authentication method names
+# ("passKeyDeviceBound", "x509Certificate") in the phishing-resistant method lists.
+d60ba7edf10afc32086ef1f4a3a6535ccf5e09db:scripts/powershell/Get-MfaCoverage.ps1:generic-api-key:22
+6a859218e77836f109c970694ab5716e01ebb759:backend/icp/posture/models.py:generic-api-key:14
