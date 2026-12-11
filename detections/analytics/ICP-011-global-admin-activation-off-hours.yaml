@@ -1,0 +1,24 @@
+id: ICP-011
+name: Global Administrator activated outside business hours
+description: |
+  A PIM activation of Global Administrator happened at night or on a weekend.
+  Not necessarily malicious (on-call exists), but Tier 0 activations outside the
+  normal window should be confirmed with the activator.
+severity: Medium
+frequency: PT1H
+period: PT1H
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [PrivilegeEscalation]
+techniques: [T1078]
+query: |
+  let TimeZone = "America/Chicago";
+  AuditLogs
+  | where OperationName == "Add member to role completed (PIM activation)" and Result =~ "success"
+  | mv-expand Target = TargetResources
+  | where tostring(Target.type) == "Role" and tostring(Target.displayName) == "Global Administrator"
+  | extend Local = datetime_utc_to_local(TimeGenerated, TimeZone)
+  | extend LocalHour = datetime_part("hour", Local), Weekday = dayofweek(Local)
+  | where LocalHour < 7 or LocalHour >= 19 or Weekday in (0d, 6d)
+  | extend Activator = tostring(InitiatedBy.user.userPrincipalName)
+  | project TimeGenerated, Local, Activator, Role = tostring(Target.displayName), CorrelationId

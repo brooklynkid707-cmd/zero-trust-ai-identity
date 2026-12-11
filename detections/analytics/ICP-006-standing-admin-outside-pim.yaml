@@ -1,0 +1,29 @@
+id: ICP-006
+name: Privileged role assigned outside PIM
+description: |
+  A privileged directory role was assigned directly (permanent, active) instead of
+  as a PIM eligible assignment. Standing admin access is exactly what the PIM rollout
+  removed; this catches it creeping back.
+severity: High
+frequency: PT15M
+period: PT15M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [Persistence, PrivilegeEscalation]
+techniques: [T1098]
+query: |
+  let Privileged = dynamic([
+      "Global Administrator", "Privileged Role Administrator", "Security Administrator",
+      "Conditional Access Administrator", "Application Administrator", "Cloud Application Administrator",
+      "User Administrator", "Exchange Administrator", "Privileged Authentication Administrator"]);
+  AuditLogs
+  | where OperationName == "Add member to role" and Result =~ "success"
+  | where tostring(InitiatedBy.app.displayName) != "MS-PIM"
+  | mv-expand Target = TargetResources
+  | mv-expand Prop = Target.modifiedProperties
+  | where tostring(Prop.displayName) == "Role.DisplayName"
+  | extend Role = trim(@'"', tostring(Prop.newValue))
+  | where Role in (Privileged)
+  | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),
+           Assignee = coalesce(tostring(Target.userPrincipalName), tostring(Target.displayName))
+  | project TimeGenerated, Actor, Assignee, Role, CorrelationId

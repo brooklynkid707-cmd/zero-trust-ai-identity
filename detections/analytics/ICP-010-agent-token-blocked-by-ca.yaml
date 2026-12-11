@@ -1,0 +1,23 @@
+id: ICP-010
+name: AI agent identity blocked by Conditional Access
+description: |
+  An agent's app registration tried to get a token from outside the trusted egress
+  ranges (CA009) or while flagged risky (CA010). Agents run from known hosts, so a
+  block usually means the agent's federated credential is being replayed elsewhere.
+severity: High
+frequency: PT15M
+period: PT15M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [CredentialAccess, InitialAccess]
+techniques: [T1550]
+query: |
+  AADServicePrincipalSignInLogs
+  | where ServicePrincipalName startswith "app-agent-"
+  | where ResultType == "53003" or ConditionalAccessStatus =~ "failure"
+  | summarize Attempts = count(),
+              IPAddresses = make_set(IPAddress, 10),
+              Resources = make_set(ResourceDisplayName, 10),
+              FirstSeen = min(TimeGenerated),
+              LastSeen = max(TimeGenerated)
+      by ServicePrincipalName, ServicePrincipalId, AppId

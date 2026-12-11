@@ -1,0 +1,23 @@
+id: ICP-008
+name: Repeated MFA denials followed by a successful sign-in
+description: |
+  A user rejected or ignored several MFA prompts and then a sign-in succeeded within
+  the hour: the classic MFA fatigue (push bombing) pattern. Number matching blunts it;
+  phishing-resistant methods remove it.
+severity: High
+frequency: PT1H
+period: PT1H
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [CredentialAccess]
+techniques: [T1621]
+query: |
+  SigninLogs
+  | summarize MfaDenials = countif(ResultType == "500121"),
+              Successes = countif(ResultType == "0"),
+              IPAddresses = make_set(IPAddress, 10),
+              Apps = make_set(AppDisplayName, 10),
+              FirstSeen = min(TimeGenerated),
+              LastSeen = max(TimeGenerated)
+      by UserPrincipalName
+  | where MfaDenials >= 5 and Successes > 0

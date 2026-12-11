@@ -1,0 +1,18 @@
+// Hunting: per-agent tool usage over the last 7 days.
+// Use it to right-size agents.yaml: tools never allowed in practice can be removed,
+// and budgets (max_calls_per_hour) can be set from the observed peak.
+AgentAuthz_CL
+| where TimeGenerated > ago(7d) and EventType == "AuthorizationDecision"
+| summarize Calls = count(),
+            Allowed = countif(Decision == "Allow"),
+            Denied = countif(Decision == "Deny"),
+            PendingApproval = countif(Decision == "PendingApproval")
+    by AgentId, Tool
+| join kind=leftouter (
+    AgentAuthz_CL
+    | where TimeGenerated > ago(7d) and EventType == "AuthorizationDecision" and Decision == "Allow"
+    | summarize PerHour = count() by AgentId, Tool, bin(TimeGenerated, 1h)
+    | summarize ObservedPeakPerHour = max(PerHour) by AgentId, Tool
+  ) on AgentId, Tool
+| project AgentId, Tool, Calls, Allowed, Denied, PendingApproval, ObservedPeakPerHour
+| order by AgentId asc, Calls desc

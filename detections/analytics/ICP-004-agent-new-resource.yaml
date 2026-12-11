@@ -1,0 +1,27 @@
+id: ICP-004
+name: AI agent identity requested a token for a new resource
+description: |
+  An agent's app registration signed in to a resource it has not used in the
+  previous 14 days. Agents have narrow, stable access patterns, so a new resource
+  is worth a look: it can mean scope creep, a new permission grant, or a stolen
+  federated token being used to explore.
+severity: Medium
+frequency: PT1H
+period: P14D
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [Discovery, LateralMovement]
+techniques: [T1078]
+query: |
+  let recent = 1h;
+  let agentSignIns = AADServicePrincipalSignInLogs
+      | where ServicePrincipalName startswith "app-agent-"
+      | where ResultType == "0";
+  let baseline = agentSignIns
+      | where TimeGenerated < ago(recent)
+      | distinct ServicePrincipalId, ResourceDisplayName;
+  agentSignIns
+  | where TimeGenerated >= ago(recent)
+  | join kind=leftanti baseline on ServicePrincipalId, ResourceDisplayName
+  | summarize FirstSeen = min(TimeGenerated), SignIns = count(), IPAddresses = make_set(IPAddress, 10)
+      by ServicePrincipalName, ServicePrincipalId, ResourceDisplayName

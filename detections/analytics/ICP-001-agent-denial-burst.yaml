@@ -1,0 +1,27 @@
+id: ICP-001
+name: AI agent repeatedly denied by the authorization broker
+description: |
+  An agent's tool requests were denied several times in a short window. Legitimate
+  agents rarely hit policy walls repeatedly; a burst usually means the agent's
+  instructions were hijacked (prompt injection, MITRE ATLAS AML.T0051) or someone
+  is probing its permissions with a stolen agent token. The broker's circuit breaker
+  suspends the agent at five denials; this alert fires earlier, at three.
+severity: High
+frequency: PT10M
+period: PT10M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [PrivilegeEscalation, Discovery]
+techniques: [T1078]
+query: |
+  AgentAuthz_CL
+  | where EventType == "AuthorizationDecision" and Decision == "Deny"
+  | where Reason != "unregistered_identity"
+  | summarize Denials = count(),
+              Reasons = make_set(Reason, 10),
+              Tools = make_set(Tool, 10),
+              TargetHosts = make_set(TargetHost, 10),
+              FirstSeen = min(TimeGenerated),
+              LastSeen = max(TimeGenerated)
+      by AgentId, ClientAppId, AgentObjectId
+  | where Denials >= 3

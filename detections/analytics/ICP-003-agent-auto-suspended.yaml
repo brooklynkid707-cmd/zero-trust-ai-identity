@@ -1,0 +1,17 @@
+id: ICP-003
+name: AI agent automatically suspended by the circuit breaker
+description: |
+  The broker suspended an agent after repeated denials. The agent stays suspended
+  until an Identity Admin resumes it with step-up authentication. Investigate the
+  preceding decisions (ICP-001) and the agent's recent inputs before resuming.
+severity: High
+frequency: PT5M
+period: PT5M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [Execution]
+techniques: [T1078]
+query: |
+  AgentAuthz_CL
+  | where EventType == "AgentAutoSuspended"
+  | project TimeGenerated, AgentId, Reason, Actor

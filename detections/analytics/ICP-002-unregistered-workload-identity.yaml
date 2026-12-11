@@ -1,0 +1,22 @@
+id: ICP-002
+name: Unregistered workload identity called the agent broker
+description: |
+  A service principal holding the Agent.Invoke app role asked the broker for a
+  decision but has no entry in the agent registry. Either an agent was deployed
+  outside the change process (shadow AI) or the app role was granted to an
+  identity that should not have it.
+severity: High
+frequency: PT15M
+period: PT15M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [InitialAccess, Persistence]
+techniques: [T1078]
+query: |
+  AgentAuthz_CL
+  | where EventType == "AuthorizationDecision" and Reason == "unregistered_identity"
+  | summarize Attempts = count(),
+              Tools = make_set(Tool, 20),
+              FirstSeen = min(TimeGenerated),
+              LastSeen = max(TimeGenerated)
+      by ClientAppId, AgentObjectId

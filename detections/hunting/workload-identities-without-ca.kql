@@ -1,0 +1,13 @@
+// Hunting: service principals signing in where no Conditional Access policy applied.
+// Agent identities (app-agent-*) should always show "success" or "failure", never
+// "notApplied": that would mean the identity is missing from CA009/CA010.
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(7d)
+| summarize SignIns = count(),
+            NotApplied = countif(ConditionalAccessStatus =~ "notApplied"),
+            IPAddresses = make_set(IPAddress, 10),
+            Resources = make_set(ResourceDisplayName, 10)
+    by ServicePrincipalName, ServicePrincipalId, AppId
+| extend IsAgentIdentity = ServicePrincipalName startswith "app-agent-"
+| where NotApplied > 0
+| order by IsAgentIdentity desc, NotApplied desc

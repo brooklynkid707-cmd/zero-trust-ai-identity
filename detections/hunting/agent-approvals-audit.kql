@@ -1,0 +1,19 @@
+// Hunting: every human approval of an agent action, who approved it, how long the
+// agent waited, and whether the approved call was then executed.
+let lookback = 30d;
+let requested = AgentAuthz_CL
+    | where TimeGenerated > ago(lookback) and Decision == "PendingApproval"
+    | summarize RequestedAt = min(TimeGenerated) by ApprovalId, AgentId, Tool;
+let granted = AgentAuthz_CL
+    | where TimeGenerated > ago(lookback) and EventType == "ApprovalGranted"
+    | project ApprovalId, ApprovedAt = TimeGenerated, Approver = Actor;
+let executed = AgentAuthz_CL
+    | where TimeGenerated > ago(lookback) and Decision == "Allow" and isnotempty(ApprovalId)
+    | project ApprovalId, ExecutedAt = TimeGenerated;
+requested
+| join kind=leftouter granted on ApprovalId
+| join kind=leftouter executed on ApprovalId
+| extend WaitMinutes = datetime_diff("minute", ApprovedAt, RequestedAt),
+         Status = case(isnotempty(ExecutedAt), "executed", isnotempty(ApprovedAt), "approved-not-used", "never-approved")
+| project RequestedAt, AgentId, Tool, Approver, WaitMinutes, Status, ApprovalId
+| order by RequestedAt desc

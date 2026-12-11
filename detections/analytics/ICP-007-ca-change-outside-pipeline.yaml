@@ -1,0 +1,22 @@
+id: ICP-007
+name: Conditional Access changed outside the IaC pipeline
+description: |
+  A Conditional Access policy was created, changed or deleted by someone other than
+  the Terraform deployment identity. Policies are managed as code; manual changes are
+  either drift to be reverted or an attacker weakening controls.
+severity: Medium
+frequency: PT15M
+period: PT15M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [DefenseEvasion]
+techniques: [T1556]
+query: |
+  let PipelineIdentities = dynamic(__PIPELINE_IDENTITIES__);
+  AuditLogs
+  | where OperationName in ("Add conditional access policy", "Update conditional access policy", "Delete conditional access policy")
+  | where Result =~ "success"
+  | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),
+           Policy = tostring(TargetResources[0].displayName)
+  | where Actor !in (PipelineIdentities)
+  | project TimeGenerated, OperationName, Actor, Policy, CorrelationId

@@ -1,0 +1,31 @@
+id: ICP-005
+name: High-privilege Microsoft Graph permission granted to a workload identity
+description: |
+  A service principal was granted an application permission that allows tenant-wide
+  writes or mail access. Agent identities should never hold these: capabilities are
+  exposed through broker tools with argument constraints instead. Grants to
+  identities named app-agent-* are flagged as IsAgentIdentity.
+severity: High
+frequency: PT15M
+period: PT15M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [Persistence, PrivilegeEscalation]
+techniques: [T1098]
+query: |
+  let HighRisk = dynamic([
+      "Directory.ReadWrite.All", "RoleManagement.ReadWrite.Directory", "AppRoleAssignment.ReadWrite.All",
+      "Application.ReadWrite.All", "User.ReadWrite.All", "Group.ReadWrite.All", "Mail.ReadWrite", "Mail.Send",
+      "Sites.FullControl.All", "Files.ReadWrite.All", "Policy.ReadWrite.ConditionalAccess"]);
+  AuditLogs
+  | where OperationName == "Add app role assignment to service principal" and Result =~ "success"
+  | mv-expand Target = TargetResources
+  | mv-apply Prop = Target.modifiedProperties on (
+      summarize Props = make_bag(bag_pack(tostring(Prop.displayName), trim(@'"', tostring(Prop.newValue))))
+    )
+  | extend Permission = tostring(Props["AppRole.Value"]),
+           Assignee = tostring(Props["ServicePrincipal.DisplayName"])
+  | where Permission in (HighRisk)
+  | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)),
+           IsAgentIdentity = Assignee startswith "app-agent-"
+  | project TimeGenerated, Actor, Assignee, Permission, IsAgentIdentity, CorrelationId

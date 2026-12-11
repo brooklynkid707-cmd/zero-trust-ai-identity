@@ -1,0 +1,19 @@
+id: ICP-009
+name: Break-glass account sign-in
+description: |
+  Emergency-access accounts are excluded from Conditional Access and must only be
+  used when normal admin access is broken. Every sign-in attempt, successful or not,
+  is an incident.
+severity: High
+frequency: PT5M
+period: PT5M
+trigger_operator: gt
+trigger_threshold: 0
+tactics: [InitialAccess, Persistence]
+techniques: [T1078]
+query: |
+  let BreakGlass = _GetWatchlist("BreakGlassAccounts") | project UPN = tolower(tostring(SearchKey));
+  SigninLogs
+  | where tolower(UserPrincipalName) in (BreakGlass)
+  | project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress,
+            Country = tostring(LocationDetails.countryOrRegion), ResultType, ConditionalAccessStatus
