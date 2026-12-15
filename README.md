@@ -1,3 +1,5 @@
+![Zero Trust IAM & AI Agent Identity Architecture](docs/images/cover.png)
+
 # Zero Trust IAM & AI Agent Identity Architecture
 
 [![ci](https://github.com/brooklynkid707-cmd/zero-trust-ai-identity/actions/workflows/ci.yml/badge.svg)](https://github.com/brooklynkid707-cmd/zero-trust-ai-identity/actions/workflows/ci.yml)
